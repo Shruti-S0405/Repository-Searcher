@@ -12,7 +12,7 @@
         <relativePath/>
     </parent>
     
-    <groupId>com.freightfox</groupId>
+    <groupId>com.github</groupId>
     <artifactId>github-searcher</artifactId>
     <version>1.0.0</version>
     <name>GitHub Repository Searcher</name>

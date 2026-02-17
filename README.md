@@ -394,7 +394,7 @@ The project maintains **95%+ code coverage** across all layers:
 
 ```
 src/test/java/
-└── com/freightfox/github/
+└── com/github/searcher/
     ├── GithubSearcherApplicationTests.java
     ├── controller/
     │   └── GitHubRepositoryControllerTest.java
@@ -410,7 +410,7 @@ src/test/java/
 github-searcher/
 ├── src/
 │   ├── main/
-│   │   ├── java/com/freightfox/github/
+│   │   ├── java/com/github/searcher/
 │   │   │   ├── GithubSearcherApplication.java
 │   │   │   ├── config/
 │   │   │   │   ├── RestTemplateConfig.java
@@ -440,7 +440,7 @@ github-searcher/
 │   │   └── resources/
 │   │       └── application.properties
 │   └── test/
-│       ├── java/com/freightfox/github/
+│       ├── java/com/github/searcher/
 │       │   ├── GithubSearcherApplicationTests.java
 │       │   ├── controller/
 │       │   │   └── GitHubRepositoryControllerTest.java
@@ -513,7 +513,7 @@ This project is licensed under the MIT License.
 
 ## 👥 Authors
 
-- **FreightFox Team**
+- **Development Team**
 
 ## 🙏 Acknowledgments
 
@@ -523,4 +523,4 @@ This project is licensed under the MIT License.
 
 ---
 
-**Made with ❤️ by FreightFox**
+**Made with ❤️**
