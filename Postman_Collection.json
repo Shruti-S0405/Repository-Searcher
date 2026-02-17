@@ -1,0 +1,316 @@
+{
+  "info": {
+    "name": "GitHub Repository Searcher API",
+    "description": "Collection of API endpoints for searching and managing GitHub repositories",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "github-searcher-collection",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "health"]
+        },
+        "description": "Health check endpoint to verify API is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Search GitHub Repositories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"spring boot\",\n  \"language\": \"Java\",\n  \"sort\": \"stars\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/github/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "search"]
+        },
+        "description": "Search GitHub repositories and store results in database. Repositories are identified by GitHub ID, so duplicates will be updated instead of created."
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"spring boot\",\n  \"language\": \"Java\",\n  \"sort\": \"stars\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/github/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "github", "search"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": "{\n  \"message\": \"Repositories fetched and saved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"githubId\": 123456,\n      \"name\": \"spring-boot-example\",\n      \"description\": \"An example Spring Boot application\",\n      \"owner\": \"user123\",\n      \"language\": \"Java\",\n      \"starsCount\": 450,\n      \"forksCount\": 120,\n      \"lastUpdated\": \"2024-01-15T10:30:00\",\n      \"createdAt\": \"2024-01-20T14:45:00\",\n      \"updatedAt\": \"2024-01-20T14:45:00\"\n    }\n  ],\n  \"totalCount\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search Repositories - Only Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"react\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/github/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "search"]
+        },
+        "description": "Search with only required field (query). Language and sort will use defaults."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Stored Repositories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories"]
+        },
+        "description": "Retrieve all stored repositories without filters"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Repositories by Language",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories?language=Java",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories"],
+          "query": [
+            {
+              "key": "language",
+              "value": "Java"
+            }
+          ]
+        },
+        "description": "Filter repositories by programming language"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Repositories with Min Stars",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories?minStars=100",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories"],
+          "query": [
+            {
+              "key": "minStars",
+              "value": "100"
+            }
+          ]
+        },
+        "description": "Filter repositories with minimum stars count"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Repositories with All Filters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories?language=Java&minStars=100&sort=stars",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories"],
+          "query": [
+            {
+              "key": "language",
+              "value": "Java"
+            },
+            {
+              "key": "minStars",
+              "value": "100"
+            },
+            {
+              "key": "sort",
+              "value": "stars"
+            }
+          ]
+        },
+        "description": "Get repositories with language filter, minimum stars, and sort order"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Repositories Sorted by Forks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories?sort=forks",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories"],
+          "query": [
+            {
+              "key": "sort",
+              "value": "forks"
+            }
+          ]
+        },
+        "description": "Get repositories sorted by forks count"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Repositories Sorted by Updated",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories?sort=updated",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories"],
+          "query": [
+            {
+              "key": "sort",
+              "value": "updated"
+            }
+          ]
+        },
+        "description": "Get repositories sorted by last updated date"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Repository by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/github/repositories/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "repositories", "1"]
+        },
+        "description": "Get a specific repository by its database ID"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/github/repositories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "github", "repositories", "1"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": "{\n  \"id\": 1,\n  \"githubId\": 123456,\n  \"name\": \"spring-boot-example\",\n  \"description\": \"An example Spring Boot application\",\n  \"owner\": \"user123\",\n  \"language\": \"Java\",\n  \"starsCount\": 450,\n  \"forksCount\": 120,\n  \"lastUpdated\": \"2024-01-15T10:30:00\",\n  \"createdAt\": \"2024-01-20T14:45:00\",\n  \"updatedAt\": \"2024-01-20T14:45:00\"\n}"
+        },
+        {
+          "name": "Not Found Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/github/repositories/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "github", "repositories", "999"]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": "{\n  \"timestamp\": \"2024-01-20T10:30:00\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Repository not found with ID: 999\",\n  \"path\": \"/api/github/repositories/999\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search - Invalid Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"\",\n  \"sort\": \"invalid\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/github/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "github", "search"]
+        },
+        "description": "Test validation errors with invalid request"
+      },
+      "response": [
+        {
+          "name": "Validation Error Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"\",\n  \"sort\": \"invalid\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/github/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "github", "search"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": "{\n  \"timestamp\": \"2024-01-20T10:30:00\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Validation failed for one or more fields\",\n  \"path\": \"/api/github/search\",\n  \"validationErrors\": [\n    {\n      \"field\": \"query\",\n      \"message\": \"Query parameter is required and cannot be blank\"\n    },\n    {\n      \"field\": \"sort\",\n      \"message\": \"Sort field must be one of: stars, forks, or updated\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
